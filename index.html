@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2a1020}
+a{color:#EFD9A7}a:hover{color:#F8B4C8}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.22)}28%{transform:scale(1)}42%{transform:scale(1.16)}56%{transform:scale(1)}}
+@keyframes floatUp{from{transform:translateY(108vh) rotate(-8deg)}to{transform:translateY(-12vh) rotate(10deg)}}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:.9;transform:scale(1.15)}}
+@keyframes popIn{from{opacity:0;transform:scale(.82) translateY(14px)}60%{opacity:1}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes flipIn{from{opacity:0;transform:rotateX(-80deg)}to{opacity:1;transform:rotateX(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes confettiFall{from{transform:translateY(-12vh) rotate(0deg)}to{transform:translateY(112vh) rotate(420deg)}}
+@keyframes glowPulse{0%,100%{opacity:.45}50%{opacity:.8}}
+@keyframes rayDrift{0%,100%{opacity:.12;transform:translateX(-3%) skewX(-12deg)}50%{opacity:.28;transform:translateX(3%) skewX(-12deg)}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01s !important;animation-iteration-count:1 !important;transition:none !important}}
+</style>
+</helmet>
+<div style="position:relative;min-height:100dvh;overflow:hidden;font-family:'Poppins',sans-serif;color:#FFF8F4;background:#2a1020">
+  <div style="position:absolute;inset:-5%;background:url('uploads/Snapchat-449639299.jpg') center 26%/cover no-repeat;filter:blur(10px) brightness(.92) saturate(1.05);animation:kenburns 38s ease-in-out infinite alternate"></div>
+  <div style="position:absolute;inset:0;background:{{ overlayBg }};transition:background 2s"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 42%, rgba(38,8,28,.58) 100%)"></div>
+  <div style="position:absolute;top:-20%;left:20%;width:26%;height:140%;background:linear-gradient(rgba(255,248,244,.5),rgba(255,248,244,0));animation:rayDrift 11s ease-in-out infinite;pointer-events:none"></div>
+  <div style="position:absolute;top:-20%;left:58%;width:14%;height:140%;background:linear-gradient(rgba(239,217,167,.4),rgba(239,217,167,0));animation:rayDrift 14s ease-in-out -5s infinite;pointer-events:none"></div>
+  <sc-for list="{{ hearts }}" as="h" hint-placeholder-count="3">
+    <div style="position:absolute;top:0;left:{{ h.left }}%;font-size:{{ h.size }}px;opacity:{{ h.op }};animation:floatUp {{ h.dur }}s linear {{ h.delay }}s infinite;pointer-events:none;text-shadow:0 0 12px rgba(217,79,112,.7)">{{ h.glyph }}</div>
+  </sc-for>
+  <sc-for list="{{ sparks }}" as="s" hint-placeholder-count="3">
+    <div style="position:absolute;left:{{ s.left }}%;top:{{ s.top }}%;width:{{ s.size }}px;height:{{ s.size }}px;border-radius:50%;background:#FFF8F4;box-shadow:0 0 10px 2px rgba(239,217,167,.9);animation:twinkle {{ s.dur }}s ease-in-out {{ s.delay }}s infinite;pointer-events:none"></div>
+  </sc-for>
+
+  <sc-if value="{{ showCountdown }}" hint-placeholder-val="{{ true }}">
+    <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100dvh;box-sizing:border-box;padding:clamp(28px,5vh,56px) 20px;gap:clamp(18px,3.6vh,34px);text-align:center;opacity:{{ contentOp }};transition:opacity 1.2s ease">
+      <div style="font-weight:300;font-size:clamp(13px,2.6vw,16px);letter-spacing:.14em;padding:10px 22px;border-radius:999px;background:rgba(255,248,244,.12);border:1px solid rgba(255,248,244,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 24px rgba(38,8,28,.25);animation:fadeUp 1.2s ease both">{{ greeting }}</div>
+      <div>
+        <h1 style="margin:0;font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(3rem,11vw,5.8rem);line-height:1.1;text-shadow:0 2px 30px rgba(217,79,112,.55),0 2px 8px rgba(38,8,28,.4)">Priya <span style="display:inline-block;animation:heartbeat 1.4s ease-in-out infinite">❤️</span> Jatin</h1>
+        <p style="margin:10px 0 0;font-weight:300;font-size:clamp(14px,3vw,18px);letter-spacing:.04em;opacity:.95">Counting down to our little escape together 💕</p>
+      </div>
+      <div style="display:flex;gap:clamp(8px,2.4vw,20px);justify-content:center;flex-wrap:wrap;perspective:600px">
+        <sc-for list="{{ units }}" as="u" hint-placeholder-count="4">
+          <div style="width:clamp(72px,19vw,122px);padding:clamp(14px,2.4vw,22px) 6px;border-radius:24px;background:rgba(255,248,244,.13);border:1px solid rgba(255,248,244,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 32px rgba(38,8,28,.35), inset 0 1px 0 rgba(255,255,255,.25)">
+            <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:clamp(2rem,7.5vw,3.4rem);line-height:1;text-shadow:0 2px 14px rgba(217,79,112,.5)">{{ u.el }}</div>
+            <div style="margin-top:8px;font-size:clamp(10px,2vw,12px);font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#EFD9A7">{{ u.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="width:min(540px,88vw)">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:500;letter-spacing:.12em;color:#FFF8F4;opacity:.9;margin-bottom:12px"><span>14 JULY</span><span>19 JULY</span></div>
+        <div style="position:relative;height:5px;border-radius:99px;background:linear-gradient(90deg,#D94F70,#F8B4C8 60%,#EFD9A7);box-shadow:0 0 16px rgba(217,79,112,.6)">
+          <div style="position:absolute;top:50%;left:{{ heartLeft }}%;transform:translate(-50%,-50%);font-size:22px;animation:heartbeat 1.4s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,248,244,.8));transition:left 1s ease">❤️</div>
+        </div>
+      </div>
+      <div style="padding:clamp(16px,3vw,24px) clamp(24px,5vw,44px);border-radius:28px;background:rgba(255,248,244,.12);border:1px solid rgba(255,248,244,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 32px rgba(38,8,28,.3)">
+        <div style="font-family:'Dancing Script',cursive;font-weight:600;font-size:clamp(1.4rem,4vw,1.8rem);margin-bottom:10px">Waiting Level ❤️</div>
+        <div style="font-size:clamp(16px,3.6vw,22px);letter-spacing:4px">{{ meterHearts }}</div>
+        <div style="margin-top:10px;font-weight:300;font-size:clamp(12px,2.6vw,14px);letter-spacing:.08em;color:#EFD9A7">{{ meterLabel }}</div>
+      </div>
+      <div style="margin-top:auto;font-weight:300;font-size:13px;letter-spacing:.1em;opacity:.9">Made for Priya, with love <span style="display:inline-block;animation:heartbeat 1.4s ease-in-out infinite">❤️</span></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isCeleb }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, rgba(239,217,167,.4), rgba(239,217,167,0) 65%);animation:glowPulse 4s ease-in-out infinite;pointer-events:none"></div>
+    <div style="position:absolute;inset:0;background:rgba(255,248,244,.14);pointer-events:none"></div>
+    <sc-for list="{{ confetti }}" as="c" hint-placeholder-count="0">
+      <div style="position:absolute;top:0;left:{{ c.left }}%;width:{{ c.size }}px;height:{{ c.h }}px;border-radius:2px;background:{{ c.color }};opacity:.85;animation:confettiFall {{ c.dur }}s linear {{ c.delay }}s infinite;pointer-events:none"></div>
+    </sc-for>
+    <div style="position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100dvh;box-sizing:border-box;padding:40px 20px;text-align:center;opacity:{{ contentOp }};transition:opacity 1.2s ease">
+      <div style="padding:clamp(36px,7vw,60px) clamp(28px,7vw,64px);border-radius:36px;background:rgba(255,248,244,.16);border:1px solid rgba(255,248,244,.4);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 16px 60px rgba(38,8,28,.4), inset 0 1px 0 rgba(255,255,255,.35);animation:popIn 1.6s cubic-bezier(.2,.7,.3,1) both">
+        <div style="font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.15;text-shadow:0 2px 26px rgba(217,79,112,.6)"><span style="display:inline-block;animation:heartbeat 1.4s ease-in-out infinite">❤️</span> Today's Our Day</div>
+        <p style="margin:18px 0 0;font-weight:300;font-size:clamp(15px,3.4vw,20px);letter-spacing:.03em">Come, let's make today truly special 😉</p>
+        <p style="margin:22px 0 0;font-family:'Dancing Script',cursive;font-weight:600;font-size:clamp(1.5rem,5vw,2.1rem);color:#EFD9A7;text-shadow:0 1px 12px rgba(38,8,28,.4)">Love Jatin</p>
+      </div>
+      <div style="margin-top:28px;font-weight:300;font-size:13px;letter-spacing:.1em;opacity:.9">Made for Priya, with love <span style="display:inline-block;animation:heartbeat 1.4s ease-in-out infinite">❤️</span></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ popupVisible }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(48,10,34,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:{{ popupOp }};transition:opacity .6s ease">
+      <div style="max-width:420px;padding:clamp(30px,6vw,46px) clamp(26px,6vw,44px);border-radius:32px;background:rgba(255,248,244,.94);color:#B23A57;text-align:center;box-shadow:0 20px 70px rgba(38,8,28,.5),0 0 0 1px rgba(248,180,200,.5);animation:popIn .8s cubic-bezier(.2,.7,.3,1) both">
+        <div style="font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2rem,7vw,2.8rem);line-height:1.2;color:#D94F70">{{ popupTitle }}</div>
+        <sc-for list="{{ popupLines }}" as="line" hint-placeholder-count="1">
+          <p style="margin:14px 0 0;font-weight:400;font-size:clamp(14px,3.4vw,17px);line-height:1.55;color:#8a3550">{{ line }}</p>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;screen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;countdown&quot;,&quot;celebration&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;timeOfDay&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;morning&quot;,&quot;afternoon&quot;,&quot;evening&quot;,&quot;night&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Preview&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { now: Date.now(), popupPhase: 'in' };
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const glyphs = ['❤️', '💗', '💕', '🤍'];
+    this.hearts = Array.from({ length: 16 }, (_, i) => ({ id: 'h' + i, glyph: glyphs[i % 4], left: rand(2, 96).toFixed(1), size: Math.round(rand(12, 26)), op: rand(0.25, 0.6).toFixed(2), dur: rand(10, 20).toFixed(1), delay: (-rand(0, 20)).toFixed(1) }));
+    this.sparks = Array.from({ length: 14 }, (_, i) => ({ id: 's' + i, left: rand(2, 96).toFixed(1), top: rand(4, 92).toFixed(1), size: Math.round(rand(3, 6)), dur: rand(2.5, 5.5).toFixed(1), delay: (-rand(0, 5)).toFixed(1) }));
+    const colors = ['#F8B4C8', '#D94F70', '#EFD9A7', '#FFF8F4'];
+    this.confettiArr = Array.from({ length: 38 }, (_, i) => ({ id: 'c' + i, left: rand(0, 100).toFixed(1), size: Math.round(rand(6, 11)), h: Math.round(rand(10, 16)), color: colors[i % 4], dur: rand(7, 12).toFixed(1), delay: (-rand(0, 12)).toFixed(1) }));
+  }
+  componentDidMount() {
+    this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    this.t1 = setTimeout(() => this.setState({ popupPhase: 'out' }), 3000);
+    this.t2 = setTimeout(() => this.setState({ popupPhase: 'done' }), 3700);
+  }
+  componentWillUnmount() { clearInterval(this.tick); clearTimeout(this.t1); clearTimeout(this.t2); }
+  renderVals() {
+    const TARGET = Date.UTC(2026, 6, 19, 4, 0, 0);   // 19 Jul 2026 09:30 IST
+    const START = Date.UTC(2026, 6, 13, 18, 30, 0);  // 14 Jul 2026 00:00 IST
+    const now = this.state.now;
+    const diff = Math.max(0, TARGET - now);
+    const screen = this.props.screen ?? 'auto';
+    const isCeleb = screen === 'celebration' || (screen !== 'countdown' && diff <= 0);
+    const pad = n => String(n).padStart(2, '0');
+    const flip = (v, u) => React.createElement('span', { key: u + v, style: { display: 'inline-block', animation: 'flipIn .55s cubic-bezier(.2,.7,.3,1)', transformOrigin: '50% 100%' } }, v);
+    const units = [
+      { id: 'd', label: 'Days', el: flip(pad(Math.floor(diff / 864e5)), 'd') },
+      { id: 'h', label: 'Hours', el: flip(pad(Math.floor(diff / 36e5) % 24), 'h') },
+      { id: 'm', label: 'Minutes', el: flip(pad(Math.floor(diff / 6e4) % 60), 'm') },
+      { id: 's', label: 'Seconds', el: flip(pad(Math.floor(diff / 1e3) % 60), 's') }
+    ];
+    let tod = this.props.timeOfDay ?? 'auto';
+    if (tod === 'auto') { const hr = new Date(now).getHours(); tod = hr >= 5 && hr < 12 ? 'morning' : hr < 16 ? 'afternoon' : hr < 20 ? 'evening' : 'night'; }
+    const greetings = { morning: 'Good Morning Sunshine ☀️', afternoon: "Hope you're smiling today ❤️", evening: 'Another day closer to us 🌙', night: "Sleep well baby... we're almost there 🥹" };
+    const overlays = {
+      morning: 'linear-gradient(160deg, rgba(217,79,112,.42), rgba(239,217,167,.4))',
+      afternoon: 'linear-gradient(160deg, rgba(248,180,168,.42), rgba(255,216,190,.38))',
+      evening: 'linear-gradient(160deg, rgba(232,116,72,.42), rgba(217,79,112,.48))',
+      night: 'linear-gradient(160deg, rgba(122,36,82,.56), rgba(46,26,72,.62))'
+    };
+    const frac = Math.min(1, Math.max(0, (now - START) / (TARGET - START)));
+    const filled = isCeleb ? 10 : Math.min(10, Math.round(frac * 10));
+    const daysLeft = Math.ceil(diff / 864e5);
+    let popupTitle, popupLines;
+    if (isCeleb || daysLeft <= 0) { popupTitle = 'Finally...'; popupLines = ['Vo din aa hi gaya ❤️', 'Ab bas jaldi se aa jao mere paas 🥹', 'Aur intezaar nahi ho raha baby 😘']; }
+    else if (daysLeft === 1) { popupTitle = 'Kal ❤️'; popupLines = ['Bas ek raat aur...', 'Fir tum mere saamne hogi 🥹']; }
+    else if (daysLeft === 2) { popupTitle = '2 Din Aur Bas 😀'; popupLines = ['Bas thoda sa aur sabra baby 😉']; }
+    else if (daysLeft === 3) { popupTitle = '3 Din Aur Bas 🥹'; popupLines = ['Dil to abhi milna chahta hai ❤️']; }
+    else if (daysLeft === 4) { popupTitle = '4 Din Aur Baby 😄'; popupLines = ['Har ghanta gin raha hu main ❤️']; }
+    else if (daysLeft === 5) { popupTitle = '5 Din Aur Baby 😍'; popupLines = ['Countdown bhi excited hai 😄']; }
+    else if (daysLeft <= 8) { popupTitle = daysLeft + ' Din Aur Bas 😄'; popupLines = ['Har din tumhare aur kareeb aa raha hu ❤️']; }
+    else { popupTitle = daysLeft + ' Din Aur ❤️'; popupLines = ['Intezaar bhi khoobsurat lagta hai jab tum ho 🥰']; }
+    const phase = this.state.popupPhase;
+    const meterLabels = filled >= 10 ? "It's Time ❤️" : filled >= 8 ? 'Almost There ❤️' : filled >= 5 ? 'Getting Closer 💕' : 'The Wait Begins 💗';
+    return {
+      overlayBg: isCeleb ? 'linear-gradient(160deg, rgba(239,217,167,.42), rgba(248,180,200,.4))' : overlays[tod],
+      hearts: this.hearts, sparks: this.sparks, confetti: this.confettiArr,
+      greeting: greetings[tod], units,
+      heartLeft: (frac * 100).toFixed(2),
+      meterHearts: '❤️'.repeat(filled) + '🤍'.repeat(10 - filled),
+      meterLabel: meterLabels,
+      showCountdown: !isCeleb, isCeleb,
+      popupVisible: phase !== 'done',
+      popupOp: phase === 'out' ? 0 : 1,
+      popupTitle, popupLines,
+      contentOp: phase === 'done' ? 1 : 0
+    };
+  }
+}
+</script>
+</body>
+</html>
